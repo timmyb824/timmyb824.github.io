@@ -8,6 +8,11 @@ Framework-free static site: plain HTML, CSS and JavaScript in `site/`, no build 
 (`.github/workflows/pages.yaml`) runs `.github/scripts/generate_status.py` and `generate_medium.py` to write
 `site/status.json` and `site/medium.json` (gitignored, absent locally), then publishes `site/`.
 
+The home page (`site/index.html`) is a single-page Grafana-style dashboard: rows of panels for the profile and
+links, homelab status, featured GitHub projects and Medium writing. Its homelab panel reads the public live-status
+API (`https://status.timmybtech.com/api/v1/status`) via `site/assets/status.js`; its writing panel renders
+`medium.json` via `site/assets/medium.js`, so locally it shows its failure state.
+
 ## Coding Standards
 
 - Keep it dependency-free: no framework, bundler or package manager.
@@ -20,7 +25,7 @@ No install step. Checks (`factory/checks.sh`): `node --check` on `site/assets/*.
 `.github/scripts/*.py`, and every relative `href`/`src` in `site/*.html` resolves.
 
 Dev server on a given port: `python3 -m http.server $PORT --directory site`, then http://localhost:$PORT.
-The status and writing sections need `status.json`/`medium.json`, so locally they show their failure state.
+The writing feed (home page and `writing.html`) needs `medium.json`, so locally it shows its failure state.
 
 ## Boundaries
 
