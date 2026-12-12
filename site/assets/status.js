@@ -1,4 +1,4 @@
-/* Homepage reliability snapshot card: live data from the public homelab
+/* Homepage homelab status panel: live data from the public homelab
    live-status API. Shows an explicit "Unavailable" state on fetch failure
    instead of leaving stale placeholders. */
 (function () {
@@ -14,29 +14,16 @@
     if (node) node.textContent = text;
   }
 
-  function setDotState(dot, state) {
-    if (!dot) return;
-    var color = "var(--ok)";
-    var glow = "rgba(34,197,94,.14)";
-
-    if (state === "degraded") {
-      color = "var(--warn)";
-      glow = "rgba(245,158,11,.14)";
-    }
-
-    if (state === "down") {
-      color = "var(--bad)";
-      glow = "rgba(239,68,68,.14)";
-    }
-
-    dot.style.background = color;
-    dot.style.boxShadow = "0 0 0 4px " + glow;
+  /* Colour comes from CSS on [data-state]; the text label always stays. */
+  function setState(state) {
+    var tile = el("metric-status");
+    if (tile) tile.setAttribute("data-state", state);
   }
 
-  function overallLabel(state) {
-    if (state === "degraded") return "Degraded";
-    if (state === "down") return "Down";
-    return "Operational";
+  function countUp(items) {
+    return items.filter(function (i) {
+      return i && i.status === "up";
+    }).length;
   }
 
   function timeAgo(iso) {
@@ -51,10 +38,11 @@
   }
 
   function renderUnavailable() {
-    setDotState(el("metric-status-dot"), "down");
+    setState("bad");
     setText("metric-status-text", "Unavailable");
-    setText("metric-fleet", "--/-- up");
-    setText("metric-last-updated", "unknown");
+    setText("metric-services", "--/--");
+    setText("metric-infra", "--/--");
+    setText("metric-last-updated", "Unavailable");
   }
 
   var controller = new AbortController();
@@ -73,19 +61,19 @@
     })
     .then(function (data) {
       var services = (data && data.services) || [];
-      var hosts = (data && data.hosts) || [];
-      var nodes = (data && data.nodes) || [];
-      var all = services.concat(hosts, nodes);
-      var up = all.filter(function (i) {
-        return i.status === "up";
-      }).length;
+      var infra = ((data && data.hosts) || []).concat(
+        (data && data.nodes) || [],
+      );
+      var servicesUp = countUp(services);
+      var infraUp = countUp(infra);
+      var total = services.length + infra.length;
       /* An empty snapshot (collector wrote nothing) is never "operational". */
-      var overall =
-        all.length > 0 && up === all.length ? "operational" : "degraded";
+      var operational = total > 0 && servicesUp + infraUp === total;
 
-      setDotState(el("metric-status-dot"), overall);
-      setText("metric-status-text", overallLabel(overall));
-      setText("metric-fleet", up + "/" + all.length + " up");
+      setState(operational ? "ok" : "warn");
+      setText("metric-status-text", operational ? "Operational" : "Degraded");
+      setText("metric-services", servicesUp + "/" + services.length);
+      setText("metric-infra", infraUp + "/" + infra.length);
       setText(
         "metric-last-updated",
         data && data.generated_at ? timeAgo(data.generated_at) : "unknown",

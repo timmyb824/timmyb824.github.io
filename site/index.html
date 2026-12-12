@@ -20,176 +20,212 @@
     ></script>
   </head>
 
-  <body>
+  <body class="dash">
     <a class="skip-link" href="#content">Skip to content</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="./index.html" aria-label="Home">
+    <header class="dash-topbar">
+      <div class="dash-wrap dash-topbar-inner">
+        <div class="dash-title">
           <img
-            class="logo"
+            class="dash-avatar"
             src="./assets/timothy-bryant.png"
-            alt="Timothy Bryant Jr."
+            alt=""
+            width="32"
+            height="32"
           />
-          <span class="brand-title">
-            <strong>Timothy Bryant Jr.</strong>
-            <span class="mono"
-              >SRE • Incident Management • PC Gaming • Homelab</span
-            >
-          </span>
-        </a>
+          <h1 class="dash-breadcrumb">
+            <span class="dash-crumb">Home</span>
+            <span class="dash-crumb-sep" aria-hidden="true">/</span>
+            Timothy Bryant Jr.
+            <span class="dash-crumb-sep" aria-hidden="true">/</span>
+            <span class="dash-crumb">Overview</span>
+          </h1>
+        </div>
 
-        <nav class="nav" aria-label="Primary">
-          <a href="./index.html" aria-current="page">Home</a>
-          <a href="./writing.html">Writing</a>
-          <a href="./contact.html">Contact</a>
-          <a href="./status.html">Status</a>
+        <nav class="dash-controls" aria-label="Dashboard rows">
+          <a href="#overview">Overview</a>
+          <a href="#homelab">Homelab</a>
+          <a href="#projects">Projects</a>
+          <a href="#writing">Writing</a>
+          <a class="dash-control-primary" href="./status.html"
+            >Detailed status →</a
+          >
         </nav>
       </div>
     </header>
 
-    <main id="content">
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <h1>
-              Running incidents, and building the programs that prevent them.
-            </h1>
-            <p class="lede">
-              Incident, Systems, and Reliability Engineer with more than 10
-              years of experience in incident response, reliability programs,
-              observability engineering, and automation. The day-to-day is on my
-              resume; this site is for the parts that don’t fit one: the tools I
-              build, what my homelab is doing right now, and what I’m writing
-              about. Resume available
-              <a href="#quick-links" style="text-decoration: underline">below</a
-              >.
-            </p>
-
-            <div class="cta-row">
-              <a class="btn primary" href="#featured-projects">View projects</a>
-              <a class="btn" href="./writing.html">Medium writing</a>
-              <a class="btn" href="./contact.html">Contact</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-inner">
-              <div class="section-title">
-                <h2>Today’s reliability snapshot</h2>
-                <p class="mono">Live from the homelab</p>
-              </div>
-
-              <div class="kpi" role="list">
-                <div class="metric" role="listitem">
-                  <div class="metric-label">Status</div>
-                  <div class="metric-value metric-status">
-                    <span
-                      id="metric-status-dot"
-                      class="badge-dot"
-                      aria-hidden="true"
-                    ></span
-                    ><strong id="metric-status-text">Loading…</strong>
-                  </div>
+    <main id="content" class="dash-wrap dash-main" tabindex="-1">
+      <section class="dash-row" id="overview" aria-labelledby="row-overview">
+        <h2 class="dash-row-title" id="row-overview">Overview</h2>
+        <div class="grid">
+          <article class="dash-panel col-8">
+            <div class="dash-panel-header"><h3>Profile</h3></div>
+            <div class="dash-panel-body">
+              <p class="dash-name">Timothy Bryant Jr.</p>
+              <p class="dash-bio">
+                Incident, Systems, and Reliability Engineer with more than 10
+                years of experience in incident response, reliability programs,
+                observability engineering, and automation. This site is for the
+                parts that don’t fit a resume: the tools I build, what my
+                homelab is doing right now, and what I’m writing about.
+              </p>
+              <div class="dash-stats">
+                <div class="dash-stat">
+                  <div class="dash-stat-label">Experience</div>
+                  <div class="dash-stat-value">10+ years</div>
                 </div>
-                <div class="metric" role="listitem">
-                  <div class="metric-label">Fleet</div>
-                  <div class="metric-value">
-                    <strong id="metric-fleet">--/-- up</strong>
-                  </div>
+                <div class="dash-stat">
+                  <div class="dash-stat-label">Focus</div>
+                  <div class="dash-stat-value">SRE • Incident Management</div>
                 </div>
-                <div class="metric" role="listitem">
-                  <div class="metric-label">Availability target</div>
-                  <div class="metric-value">
-                    <strong id="metric-availability-target">99.95%</strong>
-                  </div>
+                <div class="dash-stat">
+                  <div class="dash-stat-label">Off the clock</div>
+                  <div class="dash-stat-value">Homelab • PC Gaming</div>
                 </div>
-                <div class="metric" role="listitem">
-                  <div class="metric-label">Last updated</div>
-                  <div class="metric-value">
-                    <strong id="metric-last-updated">…</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cta-row" style="margin-top: 14px">
-                <a class="btn" href="./status.html">View live status →</a>
               </div>
             </div>
-          </div>
+          </article>
+
+          <article class="dash-panel col-4">
+            <div class="dash-panel-header"><h3>Links</h3></div>
+            <div class="dash-panel-body">
+              <ul class="dash-links">
+                <li>
+                  <span class="dash-stat-label">GitHub</span>
+                  <a class="mono" href="https://github.com/timmyb824" rel="me"
+                    >github.com/timmyb824</a
+                  >
+                </li>
+                <li>
+                  <span class="dash-stat-label">LinkedIn</span>
+                  <a
+                    class="mono"
+                    href="https://linkedin.com/in/timmyb824"
+                    rel="me"
+                    >linkedin.com/in/timmyb824</a
+                  >
+                </li>
+                <!-- TODO: swap Drive link for self-hosted ./assets/resume.pdf once the PDF is committed to the repo -->
+                <li>
+                  <span class="dash-stat-label">Resume</span>
+                  <a
+                    class="mono"
+                    href="https://drive.google.com/file/d/1IYzkZYToUzoOPk0Pm2HXHo0cSW1rrv9o/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener"
+                    >View resume (PDF)</a
+                  >
+                </li>
+                <li>
+                  <span class="dash-stat-label">Medium</span>
+                  <a class="mono" href="https://medium.com/@tiomothybryant3"
+                    >medium.com/@tiomothybryant3</a
+                  >
+                </li>
+                <li>
+                  <span class="dash-stat-label">Contact</span>
+                  <a class="mono" href="./contact.html">Contact page</a>
+                </li>
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="section" id="featured-projects">
-        <div class="container">
-          <div class="section-title">
-            <h2>Featured projects</h2>
-            <p class="mono" id="featured-source">Live from GitHub</p>
-          </div>
-
-          <div class="grid" id="featured-repos">
-            <div class="tile col-4">
-              <h3>Loading…</h3>
-              <p>Fetching repositories from GitHub.</p>
+      <section class="dash-row" id="homelab" aria-labelledby="row-homelab">
+        <h2 class="dash-row-title" id="row-homelab">Homelab</h2>
+        <div class="grid">
+          <article class="dash-panel dash-span-full">
+            <div class="dash-panel-header">
+              <h3>Homelab status</h3>
+              <span class="mono">Live from status.timmybtech.com</span>
             </div>
-          </div>
+            <div class="dash-panel-body">
+              <div class="dash-stats">
+                <div class="dash-stat" id="metric-status" data-state="loading">
+                  <div class="dash-stat-label">Overall state</div>
+                  <div class="dash-stat-value">
+                    <span class="stat-dot" aria-hidden="true"></span
+                    ><span id="metric-status-text">Loading…</span>
+                  </div>
+                </div>
+                <div class="dash-stat">
+                  <div class="dash-stat-label">Services up</div>
+                  <div class="dash-stat-value mono" id="metric-services">
+                    Loading…
+                  </div>
+                </div>
+                <div class="dash-stat">
+                  <div class="dash-stat-label">Infra up (hosts + nodes)</div>
+                  <div class="dash-stat-value mono" id="metric-infra">
+                    Loading…
+                  </div>
+                </div>
+                <div class="dash-stat">
+                  <div class="dash-stat-label">Availability target</div>
+                  <div class="dash-stat-value mono">99.95%</div>
+                </div>
+                <div class="dash-stat">
+                  <div class="dash-stat-label">Last updated</div>
+                  <div class="dash-stat-value mono" id="metric-last-updated">
+                    Loading…
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="section" id="quick-links">
-        <div class="container">
-          <div class="section-title">
-            <h2>Quick links</h2>
-            <p>Where to find me.</p>
-          </div>
+      <section class="dash-row" id="projects" aria-labelledby="row-projects">
+        <h2 class="dash-row-title" id="row-projects">Projects</h2>
+        <div class="grid">
+          <article class="dash-panel dash-span-full">
+            <div class="dash-panel-header">
+              <h3>Featured projects</h3>
+              <span class="mono">Live from GitHub</span>
+            </div>
+            <div class="dash-panel-body">
+              <div class="grid" id="featured-repos">
+                <div class="tile col-4">
+                  <h3>Loading…</h3>
+                  <p>Fetching repositories from GitHub.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
 
-          <div class="grid">
-            <div class="tile col-4">
-              <h3>GitHub</h3>
-              <p>
-                <a class="mono" href="https://github.com/timmyb824" rel="me"
-                  >github.com/timmyb824</a
-                >
-              </p>
+      <section class="dash-row" id="writing" aria-labelledby="row-writing">
+        <h2 class="dash-row-title" id="row-writing">Writing</h2>
+        <div class="grid">
+          <article class="dash-panel dash-span-full">
+            <div class="dash-panel-header">
+              <h3>Latest on Medium</h3>
+              <span class="mono">medium.com/@tiomothybryant3</span>
             </div>
-            <div class="tile col-4">
-              <h3>LinkedIn</h3>
-              <p>
-                <a
-                  class="mono"
-                  href="https://linkedin.com/in/timmyb824"
-                  rel="me"
-                  >linkedin.com/in/timmyb824</a
-                >
-              </p>
+            <div class="dash-panel-body">
+              <div id="medium-feed">
+                <p class="dash-loading">Loading posts from Medium…</p>
+              </div>
             </div>
-            <!-- TODO: swap Drive link for self-hosted ./assets/resume.pdf once the PDF is committed to the repo -->
-            <div class="tile col-4">
-              <h3>Resume</h3>
-              <p>
-                <a
-                  class="mono"
-                  href="https://drive.google.com/file/d/1IYzkZYToUzoOPk0Pm2HXHo0cSW1rrv9o/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener"
-                  >View resume (PDF)</a
-                >
-              </p>
-            </div>
-          </div>
+          </article>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="dash-wrap footer-inner">
         <div>© <span class="mono">2026</span> Timothy Bryant Jr.</div>
         <div class="mono">
-          Built with plain HTML/CSS • Deployed via GitHub Actions
+          Built with plain HTML, CSS and JavaScript • Deployed via GitHub
+          Actions
         </div>
       </div>
     </footer>
     <script defer src="./assets/status.js"></script>
     <script defer src="./assets/github.js"></script>
+    <script defer src="./assets/medium.js"></script>
   </body>
 </html>
