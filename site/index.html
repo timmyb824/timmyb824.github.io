@@ -69,7 +69,7 @@
                 parts that don’t fit a resume: the tools I build, what my
                 homelab is doing right now, and what I’m writing about.
               </p>
-              <div class="dash-stats">
+              <div class="dash-stats dash-stats-profile">
                 <div class="dash-stat">
                   <div class="dash-stat-label">Experience</div>
                   <div class="dash-stat-value">10+ years</div>
@@ -133,67 +133,53 @@
       </section>
 
       <section class="dash-row" id="homelab" aria-labelledby="row-homelab">
-        <h2 class="dash-row-title" id="row-homelab">Homelab</h2>
-        <div class="grid">
-          <article class="dash-panel dash-span-full">
-            <div class="dash-panel-header">
-              <h3>Homelab status</h3>
-              <span class="mono">Live from status.timmybtech.com</span>
+        <div class="dash-row-head">
+          <h2 class="dash-row-title" id="row-homelab">Homelab status</h2>
+          <span class="dash-row-meta mono">Live from status.timmybtech.com</span>
+        </div>
+        <div
+          class="dash-stats dash-stats-homelab"
+          id="homelab-stats"
+          data-state="loading"
+        >
+          <div class="dash-stat dash-stat-overall">
+            <div class="dash-stat-label">Overall state</div>
+            <div class="dash-stat-value">
+              <span class="stat-dot" aria-hidden="true"></span
+              ><span id="metric-status-text">Loading…</span>
             </div>
-            <div class="dash-panel-body">
-              <div class="dash-stats">
-                <div class="dash-stat" id="metric-status" data-state="loading">
-                  <div class="dash-stat-label">Overall state</div>
-                  <div class="dash-stat-value">
-                    <span class="stat-dot" aria-hidden="true"></span
-                    ><span id="metric-status-text">Loading…</span>
-                  </div>
-                </div>
-                <div class="dash-stat">
-                  <div class="dash-stat-label">Services up</div>
-                  <div class="dash-stat-value mono" id="metric-services">
-                    Loading…
-                  </div>
-                </div>
-                <div class="dash-stat">
-                  <div class="dash-stat-label">Infra up (hosts + nodes)</div>
-                  <div class="dash-stat-value mono" id="metric-infra">
-                    Loading…
-                  </div>
-                </div>
-                <div class="dash-stat">
-                  <div class="dash-stat-label">Availability target</div>
-                  <div class="dash-stat-value mono">99.95%</div>
-                </div>
-                <div class="dash-stat">
-                  <div class="dash-stat-label">Last updated</div>
-                  <div class="dash-stat-value mono" id="metric-last-updated">
-                    Loading…
-                  </div>
-                </div>
-              </div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Services up</div>
+            <div class="dash-stat-value mono" id="metric-services">Loading…</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Infra up (hosts + nodes)</div>
+            <div class="dash-stat-value mono" id="metric-infra">Loading…</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Availability target</div>
+            <div class="dash-stat-value mono">99.95%</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Last updated</div>
+            <div class="dash-stat-value mono" id="metric-last-updated">
+              Loading…
             </div>
-          </article>
+          </div>
         </div>
       </section>
 
       <section class="dash-row" id="projects" aria-labelledby="row-projects">
-        <h2 class="dash-row-title" id="row-projects">Projects</h2>
-        <div class="grid">
-          <article class="dash-panel dash-span-full">
-            <div class="dash-panel-header">
-              <h3>Featured projects</h3>
-              <span class="mono">Live from GitHub</span>
-            </div>
-            <div class="dash-panel-body">
-              <div class="grid" id="featured-repos">
-                <div class="tile col-4">
-                  <h3>Loading…</h3>
-                  <p>Fetching repositories from GitHub.</p>
-                </div>
-              </div>
-            </div>
-          </article>
+        <div class="dash-row-head">
+          <h2 class="dash-row-title" id="row-projects">Featured projects</h2>
+          <span class="dash-row-meta mono">Live from GitHub</span>
+        </div>
+        <div class="grid dash-repos" id="featured-repos">
+          <div class="tile col-4">
+            <h3>Loading…</h3>
+            <p>Fetching repositories from GitHub.</p>
+          </div>
         </div>
       </section>
 

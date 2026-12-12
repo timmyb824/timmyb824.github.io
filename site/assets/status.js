@@ -16,8 +16,8 @@
 
   /* Colour comes from CSS on [data-state]; the text label always stays. */
   function setState(state) {
-    var tile = el("metric-status");
-    if (tile) tile.setAttribute("data-state", state);
+    var stats = el("homelab-stats");
+    if (stats) stats.setAttribute("data-state", state);
   }
 
   function countUp(items) {

@@ -93,15 +93,16 @@
       tag ? el("span", { class: "tile-tag" }, tag) : null,
     );
 
+    const langColor = LANG_COLORS[repo.language] || "var(--accent)";
     const meta = [];
     if (repo.language) {
       const dot = el("span", { class: "lang-dot" });
-      dot.style.background = LANG_COLORS[repo.language] || "var(--accent)";
+      dot.style.background = langColor;
       meta.push(el("span", { class: "lang" }, dot, repo.language));
     }
     meta.push(el("span", null, `Updated ${relTime(repo.pushed_at)}`));
 
-    return el(
+    const tile = el(
       "a",
       {
         class: "tile tile-link col-4",
@@ -113,6 +114,8 @@
       el("p", null, repo.description || "No description yet."),
       el("div", { class: "tile-meta" }, meta),
     );
+    tile.style.setProperty("--dash-lang", langColor); // top border and glow on the dashboard
+    return tile;
   };
 
   const load = async () => {
